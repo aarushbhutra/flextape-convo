@@ -14,7 +14,7 @@ Separate three things before implementing a change:
 - **Implementation:** components, event handlers, state, technical identifiers, comments, and tests used to achieve it.
 - **Product copy:** only words the intended audience needs to understand, decide, navigate, or act.
 
-Do not transfer wording between these layers by default. Reuse explicitly requested display copy, existing approved copy, and legitimate product content. Treat "add a popup when clicked" as a behavior requirement, not a heading. Treat quoted wording as literal display copy only when the request actually specifies that it should appear in the interface.
+Reuse explicitly requested display copy, existing approved copy, and legitimate product content. When a brief describes a UI change, check the surrounding screen for labels and context it already provides. Add wording when users need it to understand the content, take an action, or learn what happened. Use quoted wording verbatim when the requester identifies it as display copy.
 
 ## Implement the intended experience
 
@@ -26,7 +26,7 @@ Do not transfer wording between these layers by default. Reuse explicitly reques
 
 ## Reject these forms of leakage
 
-- Prompt echoes: "Popup When Clicked", "Section Showing Recent Transactions", "Button to Add a User".
+- Prompt echoes: "Section for Downloading Past Invoices", "Button to Add a User".
 - Implementation narration: "This component handles the error state", "Modal triggered by clicking the button", "The API will fetch the data here".
 - Change history or assistant chatter: "As requested", "Updated design", "Here is your new dashboard", "I've added a filter", "Now with improved styling".
 - Unrequested aesthetic self-description: "A modern, premium and intuitive dashboard" when asked to improve its appearance; gratuitous eyebrow labels, subtitles, hero slogans, or explanatory cards added solely to communicate a design brief.
@@ -37,10 +37,10 @@ Do not apply blanket word bans. Terms such as modal, debug, prompt, example, new
 
 ## Examples
 
-| Instruction (not literal copy) | Avoid | Prefer |
+| Development request | Avoid | Prefer |
 | --- | --- | --- |
-| Add a popup when the user clicks delete | Popup When Clicked | Delete this item? / Cancel / Delete |
-| Add a popup when clicking a product image | Image Click Popup | Product name and image, or no visible title when suitable |
+| On the billing page, let customers download past invoices | Section for Downloading Past Invoices | Use **Invoices** if the list needs a heading. Label each download action **Download invoice** and include the invoice identifier in its accessible name. |
+| Keep the checkout total visible as shoppers scroll | Sticky Total Bar | Keep the existing **Total** label and amount visible while scrolling. |
 | Add a button to invite teammates | Invite Teammates Button | Invite teammates |
 | Add an error state if the request fails | Error Handling State | Couldn't load transactions. Try again. |
 | Add an empty state for bookings | Empty State for Bookings | No bookings yet. |
@@ -51,7 +51,7 @@ Do not apply blanket word bans. Terms such as modal, debug, prompt, example, new
 | Fix mobile navigation overflow | Improved Mobile Navigation | Preserve existing navigation labels; fix layout and interaction |
 | Make the button text exactly "Start here" | Get started | Start here (explicitly requested copy) |
 
-Examples are illustrative, not universal labels. Use the actual domain, object, and action. For example, don't invent a deletion flow for a generic popup.
+Adapt the wording to the product's terminology, the object the user is acting on, and the state of the screen.
 
 ## Mandatory pre-delivery audit
 
